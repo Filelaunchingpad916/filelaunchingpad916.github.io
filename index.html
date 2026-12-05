@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>audio-studio-mcp - Local AI Songs with Vocals, BGM & SFX</title>
+<meta name="description" content="audio-studio-mcp lets you create local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. Runs on Apple Silicon Macs and Windows NVIDIA GPUs. No cloud, no API key.">
+<meta name="keywords" content="apple-silicon, audio-generation, claude-code, cuda, game-audio, mcp, mcp-server, mlx, music-generation, pytorch, song-generation, sound-effects, stable-audio, vocals, windows, yue">
+<meta name="author" content="audio-studio-mcp">
+<meta property="og:title" content="audio-studio-mcp - Local AI Songs with Vocals, BGM & SFX">
+<meta property="og:description" content="Create local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. No cloud, no API key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Filelaunchingpad916/audio-studio-mcp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="audio-studio-mcp - Local AI Songs with Vocals, BGM & SFX">
+<meta name="twitter:description" content="Create local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. No cloud, no API key.">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f0f4f8;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e2a3a;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  h1 {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+    color: #0b1a2e;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 1.85rem;
+    margin: 2.8rem 0 1.2rem;
+    color: #0b1a2e;
+    border-bottom: 3px solid #dbe4ee;
+    padding-bottom: 0.5rem;
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin: 1.8rem 0 0.8rem;
+    color: #1e3a5f;
+  }
+  p {
+    margin: 0 0 1.2rem;
+    font-size: 1.1rem;
+    color: #1e2a3a;
+  }
+  ul {
+    margin: 0 0 1.5rem;
+    padding-left: 1.8rem;
+  }
+  li {
+    margin-bottom: 0.7rem;
+    font-size: 1.05rem;
+  }
+  a {
+    color: #1d4ed8;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .download-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+    color: #ffffff !important;
+    padding: 18px 40px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 60px;
+    text-decoration: none !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    margin: 24px 0 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .download-badge:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
+    text-decoration: none !important;
+  }
+  .primary-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: #ffffff !important;
+    padding: 15px 36px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    margin: 12px 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    text-decoration: none !important;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.06);
+    margin: 32px 0;
+  }
+  .highlight {
+    background: #eef6ff;
+    border-left: 5px solid #3b82f6;
+    padding: 18px 24px;
+    border-radius: 12px;
+    margin: 28px 0;
+    font-size: 1.1rem;
+  }
+  @media (max-width: 640px) {
+    .container { padding: 24px 16px 48px; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.5rem; }
+    p, li { font-size: 1rem; }
+    .download-badge { font-size: 1.2rem; padding: 14px 28px; width: 100%; text-align: center; }
+    .primary-button { font-size: 1.1rem; padding: 12px 24px; width: 100%; text-align: center; }
+    .card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🎵 audio-studio-mcp - Local AI Songs Made Simple</h1>
+
+  <a href="https://github.com/Filelaunchingpad916/audio-studio-mcp" class="download-badge">⬇️ Download audio-studio-mcp</a>
+
+  <p>audio-studio-mcp is a free application that lets you create complete songs with vocals, background music, and sound effects right on your own computer. You do not need an internet connection, a cloud account, or any special API key. The vocals are generated by YuE2, which sings the lyrics you provide. The background music and sound effects are created by Stable Audio 3. Everything runs locally on Apple Silicon Macs and on Windows computers with an NVIDIA graphics card.</p>
+
+  <h2>🚀 What Is audio-studio-mcp?</h2>
+  <p>audio-studio-mcp is a local AI music studio designed for Claude Code and any MCP client. It turns your written lyrics into a full song with a singing voice, adds background music, and generates sound effects to match your scene. Because everything happens on your machine, your lyrics and audio files stay private. There is no subscription, no usage limit, and no cloud processing.</p>
+  <p>Whether you are making music for a game, a video, a podcast, or just for fun, audio-studio-mcp gives you a simple way to produce original audio without needing a recording studio or advanced technical skills.</p>
+
+  <h2>✨ Key Features</h2>
+  <ul>
+    <li><strong>Local AI song generation</strong> — Create songs with vocals, background music, and sound effects entirely on your computer.</li>
+    <li><strong>YuE2 sings your lyrics</strong> — Type<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>audio-studio-mcp - Local AI Songs with Vocals, BGM &amp; SFX</title>
+<meta name="description" content="audio-studio-mcp creates local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. Runs on Apple Silicon Macs and Windows NVIDIA GPUs. No cloud, no API key.">
+<meta name="keywords" content="apple-silicon, audio-generation, claude-code, cuda, game-audio, mcp, mcp-server, mlx, music-generation, pytorch, song-generation, sound-effects, stable-audio, vocals, windows, yue">
+<meta name="robots" content="index, follow">
+<meta name="author" content="audio-studio-mcp">
+<link rel="canonical" href="https://github.com/Filelaunchingpad916/audio-studio-mcp">
+<meta property="og:title" content="audio-studio-mcp - Local AI Songs with Vocals, BGM &amp; SFX">
+<meta property="og:description" content="Create local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. No cloud, no API key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Filelaunchingpad916/audio-studio-mcp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="audio-studio-mcp - Local AI Songs with Vocals, BGM &amp; SFX">
+<meta name="twitter:description" content="Create local AI songs with vocals, background music, and sound effects. YuE2 sings your lyrics and Stable Audio 3 makes BGM and SFX. No cloud, no API key.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #eef2f7;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e2a3a;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 44px 24px 64px;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.25;
+    margin: 0 0 0.6rem;
+    color: #0b1a2e;
+    letter-spacing: -0.6px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.75rem;
+    margin: 3rem 0 1.1rem;
+    color: #0b1a2e;
+    border-bottom: 3px solid #d9e3ef;
+    padding-bottom: 0.45rem;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.22rem;
+    margin: 1.9rem 0 0.7rem;
+    color: #1e3a5f;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 1.2rem;
+    font-size: 1.08rem;
+  }
+  ul, ol {
+    margin: 0 0 1.5rem;
+    padding-left: 1.6rem;
+  }
+  li {
+    margin-bottom: 0.7rem;
+    font-size: 1.05rem;
+  }
+  a { color: #1d4ed8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { color: #0b1a2e; }
+  .download-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #feca57 35%, #48dbfb 70%, #1dd1a1);
+    color: #ffffff !important;
+    padding: 18px 42px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    border-radius: 60px;
+    text-decoration: none !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    margin: 22px 0 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .download-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+    text-decoration: none !important;
+  }
+  .primary-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: #ffffff !important;
+    padding: 15px 36px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    margin: 10px 0 4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    text-decoration: none !important;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.07);
+    margin: 30px 0;
+    border: 1px solid #e3eaf3;
+  }
+  .highlight {
+    background: #eaf4ff;
+    border-left: 5px solid #3b82f6;
+    padding: 18px 24px;
+    border-radius: 12px;
+    margin: 26px 0;
+    font-size: 1.06rem;
+  }
+  .step-number {
+    display: inline-block;
+    background: #1d4ed8;
+    color: #ffffff;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-right: 10px;
+  }
+  .faq-q { font-weight: 700; color: #0b1a2e; margin-bottom: 0.3rem; }
+  .faq-a { margin-bottom: 1.4rem; }
+  @media (max-width: 640px) {
+    .container { padding: 26px 16px 48px; }
+    h1 { font-size: 1.85rem; }
+    h2 { font-size: 1.45rem; margin-top: 2.2rem; }
+    p, li { font-size: 1rem; }
+    .download-badge { display: block; font-size: 1.15rem; padding: 15px 22px; text-align: center; }
+    .primary-button { display: block; font-size: 1.05rem; padding: 13px 24px; text-align: center; }
+    .card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🎵 audio-studio-mcp - Make AI Songs on Your Own Computer</h1>
+
+  <a href="https://github.com/Filelaunchingpad916/audio-studio-mcp" class="download-badge">⬇️ Download audio-studio-mcp</a>
+
+  <p>audio-studio-mcp is a free app that lets you create complete songs with singing vocals, background music, and sound effects right on your own computer. You do not need an internet connection, a paid account, or any special key. The vocals are created by YuE2, which sings whatever lyrics you type in. The background music and sound effects are created by Stable Audio 3. Everything happens locally on Apple Silicon Macs and on Windows computers with an NVIDIA graphics card.</p>
+
+  <h2>🚀 What This App Does</h2>
+  <p>Think of audio-studio-mcp as a small music studio sitting inside your machine. You give it words, and it gives you back a finished song. You can also ask it for background music to play under a video, or for sound effects like a door slamming, rain falling, or a sword swinging.</p>
+  <p>The app is built for Claude Code and for any MCP client, which is simply a way for AI assistants to use extra tools. That means you can talk to your AI assistant in plain language and ask it to make audio for you, without ever touching a settings file or a command line.</p>
+  <p>Because nothing leaves your computer, your lyrics and your finished audio files stay private. There is no subscription, no monthly limit, and no waiting in an online queue.</p>
+
+  <h2>✨ Main Features</h2>
+  <ul>
+    <li><strong>Full songs with vocals</strong> — YuE2 sings the lyrics you provide, so you get a real vocal track instead of a silent melody.</li>
+    <li><strong>Background music on demand</strong> — Stable Audio 3 generates BGM in whatever mood or style you describe.</li>
+    <li><strong>Sound effects library on tap</strong> — Create one-off effects for games, videos, or podcasts without hunting through stock libraries.</li>
+    <li><strong>Runs locally</strong> — No cloud, no API key, no account. Your work never leaves your computer.</li>
+    <li><strong>Works with Claude Code and any MCP client</strong> — Ask in plain English and let the assistant handle the details.</li>
+    <li><strong>Apple Silicon ready</strong> — Uses MLX acceleration on modern Macs for fast local generation.</li>
+    <li><strong>Windows NVIDIA ready</strong> — Uses CUDA acceleration on computers with an NVIDIA graphics card.</li>
+    <li><strong>Built on proven open tools</strong> — Powered by PyTorch, YuE, and Stable Audio.</li>
+  </ul>
+
+  <h2>💻 Before You Start</h2>
+  <p>You do not need to be a programmer to use audio-studio-mcp, but your computer does need to meet a few basic conditions. Please read this section before downloading.</p>
+  <ul>
+    <li><strong>Operating system:</strong> Windows 10 or Windows 11, or macOS on an Apple Silicon Mac (M1, M2, M3, M4 or newer).</li>
+    <li><strong>Graphics card:</strong> On Windows, an NVIDIA graphics card is required for the audio generation to work. On Mac, the built-in Apple Silicon chip handles the work.</li>
+    <li><strong>Memory:</strong> At least 16 GB of RAM is recommended. Audio generation is memory-hungry, and more memory means smoother results.</li>
+    <li><strong>Free disk space:</strong> Several gigabytes of free space, since the AI models are stored on your computer.</li>
+    <li><strong>An MCP client:</strong> Claude Code or any other MCP-compatible assistant, so you can send requests to the app.</li>
+  </ul>
+  <div class="highlight">
+    If your Windows computer does not have an NVIDIA graphics card, the app will not be able to generate audio locally. An Apple Silicon Mac is the alternative supported setup.
+  </div>
+
+  <h2>📥 Download and Setup</h2>
+  <p>Getting the app is a single step. Follow the instructions below exactly.</p>
+
+  <p><span class="step-number">1</span><strong>Open the download page.</strong> Visit this link to download the application: <a href="https://github.com/Filelaunchingpad916/audio-studio-mcp">https://github.com/Filelaunchingpad916/audio-studio-mcp</a></p>
+
+  <p><span class="step-number">2</span><strong>Follow the instructions on that page.</strong> The page explains what to download and how to start the app on your computer. Read the section that matches your system, either Windows or Apple Silicon Mac.</p>
+
+  <p><span class="step-number">3</span><strong>Allow the app to finish its first start.</strong> The very first launch is slower than usual, because the app needs to prepare the AI models on your computer. Do not close the window while this is happening. Later launches are much faster.</p>
+
+  <p><span class="step-number">4</span><strong>Connect your AI assistant.</strong> Once the app is running, connect it to Claude Code or your MCP client as described on the download page. After that, you can simply ask your assistant to make a song, a piece of background music, or a sound effect.</p>
+
+  <a href="https://github.com/Filelaunchingpad916/audio-studio-mcp" class="primary-button">Get audio-studio-mcp Now</a>
+
+  <h2>🎧 How to Make Your First Song</h2>
+  <p>Once everything is connected, making audio is as easy as asking a question. Here is a simple path to your first result.</p>
+  <ol>
+    <li><strong>Write your lyrics.</strong> Type out the words you want sung. A few lines are enough to start. Keep the lines short and rhythmic for the best singing results.</li>
+    <li><strong>Describe the style.</strong> Say what kind of song you want, for example a slow acoustic ballad, an upbeat pop track, or a moody electronic piece.</li>
+    <li><strong>Ask your assistant.</strong> Tell Claude Code or your MCP client what you want. For example: "Make a two-minute pop song with these lyrics in a bright, happy style."</li>
+    <li><strong>Wait for the render.</strong> The app works on your computer, so generation takes a little time. Longer songs take longer than short clips.</li>
+    <li><strong>Listen and adjust.</strong> If the tempo feels wrong or the mood is off, ask again with a clearer description. Small changes in your wording can make a big difference.</li>
+  </ol>
+
+  <h2>🎼 Making Background Music and Sound Effects</h2>
+  <p>You are not limited to full songs. audio-studio-mcp is just as useful for short audio pieces.</p>
+  <h3>Background Music</h3>
+  <p>Ask for music to sit under a video, a stream, or a game level. Describe the feeling and the length: calm piano for a tutorial, tense drums for a chase scene, cheerful ukulele for a product clip. Stable Audio 3 builds the track from your description.</p>
+  <h3>Sound Effects</h3>
+  <p>Ask for single sounds instead of music. A heavy door closing, footsteps on gravel, a cash register, wind through trees, a retro game coin pickup. These short effects are ideal for game developers, video editors, and podcasters who need original audio quickly.</p>
+
+  <h2>🔒 Privacy and Offline Use</h2>
+  <p>Everything audio-studio-mcp produces is generated on your own hardware. Your lyrics are not uploaded anywhere, and your finished audio files are saved on your computer. You can use the app on a plane, in a basement, or anywhere else without an internet connection, as long as the models were already prepared during the first launch. There is no account to create and no key to paste in.</p>
+
+  <h2>🛠️ Troubleshooting</h2>
+  <div class="card">
+    <p class="faq-q">The app is very slow on the first launch.</p>
+    <p class="faq-a">This is expected. The first start prepares the AI models, which takes time. Leave the window open and let it finish. Later launches are much quicker.</p>
+
+    <p class="faq-q">Generation fails on my Windows computer.</p>
+    <p class="faq-a">Check that your computer has an NVIDIA graphics card and that the drivers are up to date. Audio generation on Windows relies on the NVIDIA card, so an integrated graphics chip alone will not work.</p>
+
+    <p class="faq-q">The song has no vocals.</p>
+    <p class="faq-a">Make sure you actually provided lyrics. If you only described a style, the app may produce instrumental background music only. Add clear lyric lines and try again.</p>
+
+    <p class="faq-q">My AI assistant cannot find the app.</p>
+    <p class="faq-a">The app must be running before your assistant can connect to it. Start audio-studio-mcp first, then open Claude Code or your MCP client and follow the connection instructions on the download page.</p>
+
+    <p class="faq-q">I am running low on disk space.</p>
+    <p class="faq-a">AI audio models are large. Free up several gigabytes, or point the app to a drive with more room if the download page describes how to do that.</p>
+  </div>
+
+  <h2>❓ Frequently Asked Questions</h2>
+  <p class="faq-q">Is audio-studio-mcp free?</p>
+  <p class="faq-a">Yes. It runs on your own hardware and does not require a paid subscription, a cloud account, or an API key.</p>
+
+  <p class="faq-q">Do I need to know how to code?</p>
+  <p class="faq-a">No. You interact with the app through Claude Code or another MCP client using normal sentences. If you can describe what you want, you can use this app.</p>
+
+  <p class="faq-q">Can I use the audio commercially?</p>
+  <p class="faq-a">Check the license information on the download page before using generated audio in a commercial project, since different models may carry different terms.</p>
+
+  <p class="faq-q">Does it work on Intel Macs?</p>
+  <p class="faq-a">The supported Mac setup is Apple Silicon. Intel-based Macs are not part of the supported configuration.</p>
+
+  <p class="faq-q">Will it slow down my computer?</p>
+  <p class="faq-a">While generating audio, the app uses your graphics card heavily, so other demanding programs may feel sluggish during that time. Once generation finishes, normal performance returns.</p>
+
+  <h2>📝 Final Notes</h2>
+  <p>audio-studio-mcp is made for people who want original audio without paying for a service or uploading private material. If you can describe a song, a mood, or a sound, you can produce it locally. Start by visiting the download page, follow the instructions for your system, and connect your assistant. Your first song is only a few sentences away.</p>
+
+  <a href="https://github.com/Filelaunchingpad916/audio-studio-mcp" class="primary-button">Visit the Download Page</a>
+
+</div>
+</body>
+</html>
