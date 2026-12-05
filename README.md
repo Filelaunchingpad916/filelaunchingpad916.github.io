@@ -1,9 +1,162 @@
 # 米系穿戴桥接·飞跃版
 
-LSPosed 模块发布仓库，用于分发正式版 APK。
+<img src="icon.png" width="96" alt="米系穿戴桥接·飞跃版">
 
-- 源码与问题反馈：https://github.com/zhushao233/Miband-OPlusBridge-Fly
-- Telegram 频道：https://t.me/OplusBridge_Fly_Channel
-- Telegram 群组：https://t.me/OPlusBridge_Fly
+**Miband-OPlusBridge-Fly** 是 [Miband-OPlusBridge](https://github.com/MiaM1ku/Miband-OPlusBridge) 的独立分支，包名为
+`io.github.zhushao233.mibandoplusbridge.fly`。
 
-请从 Releases 下载最新 APK。本项目采用 AGPL-3.0 许可证。
+把小米运动健康能用 **SPP** 连上的手环接到 ColorOS **设备空间** 和 **OPPO 健康**。
+
+在设备空间里管理手环、查看连接与电量，并把步数、心率、静息心率、步行平均心率、睡眠写入 OPPO 健康。
+手机通知和来电转到手环，当前播放走 OPPO 健康自己的音乐控制。支持小米手环 8 / 8 Pro / 9 / 9 Pro /
+10 / 10 Pro 及 NFC、活力版；小米手环 11 已实机验证。
+
+## 社区
+
+- Telegram 频道（版本发布与通知）：[OplusBridge_Fly_Channel](https://t.me/OplusBridge_Fly_Channel)
+- Telegram 交流群（使用与开发讨论）：[OPlusBridge_Fly](https://t.me/OPlusBridge_Fly)
+
+## 功能
+
+- **设备空间**：绑定、连接状态、电量、上次同步，以及设备详情和「同步剩余项目」。
+- **健康写入**：步数、心率、静息心率、步行平均心率、睡眠；支持历史日汇总核对与校正。
+- **通知与来电**：手机通知、来电、查找手机、免打扰同步；连接断开后由前台服务重连。
+- **工具**：天气同步、入睡后暂停音乐、闹钟、协议测试、设备日志导出。
+- **语音助手（实验性）**：接管手环原生语音页，把手环上传的 Opus 音频转写后交给所配置的模型，
+  支持 OpenAI、DeepSeek、Kimi、通义千问、OpenRouter 和自定义 OpenAI 兼容接口。
+  还可识别闹钟、音乐、查找手机等手环指令。
+- **界面**：ColorOS 17「凝光视效」底栏与模糊顶栏、大标题随滚动折叠、越界回弹；
+  可在 Miuix / Material 主题间切换，跟随系统深色模式。
+
+## 安装
+
+1. 安装支持 libxposed API 102 的框架（Zygisk），例如 [Vector](https://github.com/JingMatrix/Vector)。
+2. 安装本模块 APK，在 LSPosed 中启用，作用域勾选：
+   - `com.heytap.mydevices`（设备空间）
+   - `com.heytap.health`（OPPO 健康）
+   - `com.mi.health`（导入绑定时需要）
+   - `com.coloros.alarmclock`（时钟）
+3. 在 KernelSU 中为「米系穿戴桥接·飞跃版」授权。拿到 root 后，应用会为自身和 OPPO 健康打开
+   ColorOS 的「自启动」与「关联启动」。
+4. 打开应用，依次完成 Root 检查、导入绑定和添加到健康。
+5. 首次安装或更新模块后，若宿主仍加载旧代码，强停「设备空间」和「OPPO 健康」再打开。
+
+系统要求：Android 16（API 36）及以上，ColorOS 16 / 17。
+
+## 项目来源
+
+本项目的代码来源链如下：
+
+1. **原始上游**：[MiaM1ku/Miband-OPlusBridge](https://github.com/MiaM1ku/Miband-OPlusBridge)
+   —— 原始桥接实现，作者 MiaM1ku 及原项目贡献者。
+2. **旧 fork**：[zhushao233/Miband-OPlusBridge](https://github.com/zhushao233/Miband-OPlusBridge)
+   —— 在原始上游基础上加入语音助手、COUI 界面翻新等二次开发。
+3. **本仓库**：`Miband-OPlusBridge-Fly` —— 从旧 fork 的 `1.14.0`（`138-1.14.0`）基线独立，
+   使用新包名和新发布通道，后续在此单独维护。
+
+原始项目及旧 fork 的版权归其各自作者所有。本仓库保留 `LICENSE`、`NOTICE` 及全部第三方许可声明；
+详见 [版权](#版权) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 二次开发内容
+
+相对原始上游，本仓库包含以下已经合入的二次开发：
+
+- **独立发行**：新的 `applicationId`、应用名「米系穿戴桥接·飞跃版」、版本号 `1.14.0-fly.1`，
+  更新检查指向本仓库 Releases。
+- **COUI 界面翻新**（原 fork PR #12，随 1.13.0 合入）：ColorOS 17 风格底栏、模糊顶栏、
+  大标题折叠、短页面折叠、越界回弹与跟手位移；`coui/` 为 COUI-Kit 的本地源码 fork。
+- **手环语音助手**（原 fork PR #11，随 1.14.0 合入）：AIVS 指令编解码、Opus 解码与本地语音活动检测、
+  增量转写、对话历史、手环端闹钟/音乐/查找手机等指令。
+- **工程整理**：包名与源码目录迁移、构建脚本和兼容性清单同步、README 与许可说明重写。
+
+## 与旧版的关系
+
+| 项目 | 旧版 | 本版本 |
+| --- | --- | --- |
+| 包名 | `io.github.miam1ku.mibandoplusbridge` | `io.github.zhushao233.mibandoplusbridge.fly` |
+| 应用名 | 米系穿戴桥接 | 米系穿戴桥接·飞跃版 |
+| 数据 | 旧包独立保存 | 新包独立保存，需要重新导入绑定 |
+
+两个包名不同，技术上可以同时安装，但同一时间通常只能有一个模块实例运行。
+请只保留一个版本，避免重复接管宿主、通知和健康写入。
+
+从旧版切换到本版本时，请先卸载旧版（或在 LSPosed 中停用旧模块），
+再启用「米系穿戴桥接·飞跃版」，并在应用内重新执行「检查 Root → 导入绑定 → 添加到健康」。
+
+## 构建
+
+需要 JDK 21、Android SDK（`compileSdk 37`、`buildTools 37.0.0`）。
+
+```bash
+git submodule update --init --recursive
+./gradlew :app:assembleDebug
+```
+
+单元测试：
+
+```bash
+./gradlew :app:testDebugUnitTest :coui:testDebugUnitTest
+```
+
+正式构建使用环境变量提供签名：
+
+```text
+OPLUSBAND_KEYSTORE
+OPLUSBAND_STORE_PASSWORD
+OPLUSBAND_KEY_ALIAS
+OPLUSBAND_KEY_PASSWORD
+```
+
+未提供签名环境变量时只能产出未签名的构建结果，不能直接安装。
+
+## 发布
+
+推送 `{versionCode}-{versionName}` 或 `v*` 格式的 tag 后，GitHub Actions 会运行测试、构建
+`app-release.apk` 并发布到本仓库的 Releases：
+
+```bash
+git tag 139-1.15.0-fly.1
+git push origin 139-1.15.0-fly.1
+```
+
+仓库 Secrets 需要配置：
+
+- `OPLUSBAND_KEYSTORE_BASE64`
+- `OPLUSBAND_STORE_PASSWORD`
+- `OPLUSBAND_KEY_ALIAS`
+- `OPLUSBAND_KEY_PASSWORD`
+
+本仓库不再向上游或 LSPosed 镜像仓库发布。
+
+## 许可证与第三方
+
+本项目沿用原始项目的 **GNU Affero General Public License v3.0 or later**（AGPL-3.0-or-later）。
+完整许可见 [LICENSE](LICENSE)，原始来源与改编说明见 [NOTICE](NOTICE)。
+
+主要第三方组件：
+
+- [HiMiuix](https://github.com/HChenX/HiMiuix)（HChenX，LGPL-2.1）：Miuix 风格组件。
+- [COUI-Kit](https://github.com/ItosEO/COUI-Kit)（ItosEO，MPL-2.0）：ColorOS 17 视觉效果；
+  本仓库的 `coui/` 为源码 fork，许可见 `coui/COUI-LICENSE`、`coui/COUI-NOTICE`。
+- Concentus / Opus（BSD 风格）：见 `app/libs/LICENSE-concentus.txt`。
+- protobuf-javalite（BSD-3-Clause）、Bouncy Castle（MIT）、Apache Commons Compress（Apache-2.0）、
+  AndroidX AppCompat（Apache-2.0）、Material Components（Apache-2.0）、libxposed API（Apache-2.0）。
+- [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge)（AGPL-3.0-or-later）：
+  协议对照与部分改编代码，固定版本和文件哈希见 `compat/upstream.json`。
+
+逐项许可与声明位置见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+厂商 APK、反编译源码和原生库仅作为研究输入，不随本仓库或 APK 分发。
+
+## 版权
+
+- 原始项目及 1.14.0 之前的代码：Copyright (C) 2025 MiaM1ku 及 Miband-OPlusBridge 贡献者。
+- 旧 fork 的二次开发：Copyright (C) 2025–2026 zhushao233 及 Miband-OPlusBridge 贡献者。
+- 本独立仓库的修改与新增：Copyright (C) 2026 Miband-OPlusBridge-Fly 贡献者。
+
+本项目不是小米、OPPO / ColorOS 或其关联公司的官方项目，与相关厂商无隶属或背书关系。
+「小米」「OPPO」「ColorOS」等名称和标识归其各自权利人所有。
+
+## 反馈
+
+请在本仓库的 [Issues](https://github.com/zhushao233/Miband-OPlusBridge-Fly/issues) 反馈问题，
+并注明手环型号、ColorOS 版本、模块版本和复现步骤。涉及日志时请先移除个人信息。
