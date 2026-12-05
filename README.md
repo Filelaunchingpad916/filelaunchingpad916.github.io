@@ -12,6 +12,8 @@
 
 完整兼容范围与验证状态见 [设备支持列表](DEVICE_SUPPORT.md)。
 
+Github源码：https://github.com/zhushao233/Miband-OPlusBridge-fly
+
 ## 社区
 
 - Telegram 频道（版本发布与通知）：[OplusBridge_Fly_Channel](https://t.me/OplusBridge_Fly_Channel)
